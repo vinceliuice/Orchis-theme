@@ -1,0 +1,180 @@
+// Fluenty Cinnamon refinements
+// Scoped to Cinnamon's St theme layer. Original build/install scripts are untouched.
+
+stage {
+  font-family: "Inter", "Segoe UI", "Noto Sans", Cantarell, sans-serif;
+}
+
+// Menus and popovers: one radius system, consistent spacing and quiet elevation.
+.popup-menu .popup-menu-content,
+.menu .popup-menu-content,
+.popup-combo-menu {
+  padding: $space-size + 2px;
+  background-color: $menu_bg;
+  border: 1px solid rgba(white, 0.09);
+  border-radius: $popup-radius;
+  box-shadow:
+    0 10px 28px rgba(black, 0.30),
+    0 2px 6px rgba(black, 0.18);
+}
+
+.popup-menu .popup-menu-item,
+.menu .popup-menu-item {
+  min-height: 28px;
+  margin: 2px 0;
+  padding: 5px 10px;
+  border-radius: $menuitem-radius;
+  transition-duration: 120ms;
+
+  &:hover,
+  &:active {
+    color: $text;
+    background-color: rgba($primary, 0.16);
+  }
+
+  &:insensitive {
+    color: $text-disabled;
+    background-color: transparent;
+  }
+}
+
+// Keep nested menus legible and visually connected to their parent.
+.popup-menu .popup-sub-menu,
+.menu .popup-sub-menu {
+  margin: 4px 0;
+  padding: 4px;
+  border: 1px solid rgba(white, 0.08);
+  border-radius: $menu-radius;
+  background-color: $surface;
+  color: $text;
+
+  .popup-menu-item {
+    margin: 1px 0;
+    padding: 5px 9px;
+    border-radius: $menuitem-radius;
+    color: $text;
+
+    &:hover,
+    &:active {
+      color: $text;
+      background-color: rgba($primary, 0.16);
+    }
+
+    &:insensitive { color: $text-disabled; }
+  }
+
+  .popup-inactive-menu-item { color: $text-secondary; }
+}
+
+.popup-separator-menu-item {
+  -gradient-height: 1px;
+  -gradient-start: rgba(white, 0.09);
+  -gradient-end: rgba(white, 0.09);
+  height: 1px;
+  margin: 5px 8px;
+}
+
+// Calendar and date popover.
+.calendar,
+#calendarArea {
+  color: $text;
+}
+
+.calendar-day-base {
+  border-radius: $circular-radius;
+
+  &:hover { background-color: rgba($primary, 0.14); }
+}
+
+.calendar-today {
+  border: 1px solid rgba($primary, 0.65);
+  border-radius: $circular-radius;
+  background-color: rgba($primary, 0.16);
+  color: $text;
+}
+
+.calendar-day-heading { color: $text-secondary; }
+
+.calendar-event-button {
+  border: 1px solid rgba(white, 0.08);
+  border-radius: $corner-radius;
+  background-color: rgba(white, 0.035);
+
+  &:hover {
+    border-color: rgba($primary, 0.42);
+    background-color: rgba($primary, 0.12);
+  }
+}
+
+// Cinnamon user menu avatar: the image and fallback icon stay circular.
+.user-icon,
+.user-icon.user-avatar {
+  border: 1px solid rgba(white, 0.10);
+  border-radius: $circular-radius;
+  background-color: $surface;
+
+  StIcon {
+    border: 0;
+    border-radius: $circular-radius;
+  }
+
+  &.user-avatar {
+    border-color: rgba(white, 0.10);
+    border-radius: $circular-radius;
+  }
+}
+
+.user-widget.horizontal,
+.user-widget.vertical { spacing: $space-size * 2; }
+
+.user-widget.vertical .user-widget-label {
+  color: $text;
+  font-weight: 600;
+}
+
+// Overview surfaces and window previews.
+.window-caption {
+  border: 1px solid rgba(white, 0.10);
+  border-radius: $corner-radius;
+  box-shadow: 0 4px 14px rgba(black, 0.22);
+}
+
+.window-caption#selected {
+  border-color: rgba($primary, 0.65);
+  border-radius: $corner-radius;
+}
+
+.window-border {
+  border: 2px solid $primary;
+  border-radius: $window-radius;
+  box-shadow: 0 0 0 1px rgba($primary, 0.22) inset;
+}
+
+.expo-workspace-thumbnail-frame,
+.expo-workspace-thumbnail-frame#active {
+  border-radius: $corner-radius;
+}
+
+// Smooth, restrained controls; do not replace or recolor system icon assets.
+StScrollBar StBin#trough,
+StScrollBar StButton#vhandle,
+StScrollBar StButton#hhandle {
+  border-radius: $circular-radius;
+}
+
+StScrollBar StButton#vhandle:hover,
+StScrollBar StButton#hhandle:hover {
+  background-color: rgba($primary, 0.58);
+}
+
+#Tooltip {
+  border: 1px solid rgba(white, 0.08);
+  border-radius: $corner-radius;
+  box-shadow: 0 6px 18px rgba(black, 0.28);
+}
+
+#LookingGlassDialog {
+  border: 1px solid rgba(white, 0.08);
+  border-radius: $window-radius;
+  box-shadow: 0 10px 28px rgba(black, 0.30);
+}
