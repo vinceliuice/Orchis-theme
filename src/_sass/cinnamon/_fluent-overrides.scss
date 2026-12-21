@@ -1,0 +1,343 @@
+// Orchis Fluent additions for Cinnamon 6.6–6.8.
+// Keep this file separate from the upstream component rules to make upgrades reviewable.
+
+stage {
+  font-family: $font-family;
+  color: $text;
+}
+
+// Menus and popovers
+.popup-menu-content,
+.popup-combo-menu {
+  background-color: $base;
+  border: 1px solid rgba($text, 0.08);
+  border-radius: $popup-radius;
+  box-shadow:
+    0 14px 34px rgba(black, 0.30),
+    inset 0 1px 0 rgba(white, 0.035);
+}
+
+.popup-menu-item {
+  margin: 2px 4px;
+  padding: 7px 12px;
+  border-radius: $menuitem-radius;
+  transition-duration: 120ms;
+
+  &:hover,
+  &:focus {
+    color: $text;
+    background-color: rgba($text, 0.075);
+  }
+
+  &:active,
+  &:checked {
+    color: $text;
+    background-color: rgba($primary, 0.19);
+  }
+
+  &:insensitive { color: $text-disabled; }
+}
+
+.popup-sub-menu {
+  border: 1px solid rgba($text, 0.075);
+  border-radius: $menu-radius;
+  margin: 0 $space-size;
+  margin-bottom: $space-size;
+
+  .popup-menu-item {
+    margin: 2px;
+    border-radius: $menuitem-radius;
+  }
+}
+
+.popup-separator-menu-item {
+  -gradient-start: rgba($text, 0.10);
+  -gradient-end: rgba($text, 0.10);
+}
+
+// Cinnamon 6.6+ application menu
+.appmenu-background .popup-menu-content {
+  padding: 0;
+}
+
+.appmenu-main-box { spacing: 10px; }
+.appmenu-right-box {
+  spacing: 6px;
+  padding: 10px;
+}
+
+.appmenu-sidebar {
+  padding: 12px 0;
+  background-color: $base-alt;
+  border-radius: $popup-radius 0 0 $popup-radius;
+  border-right-width: 1px;
+  border-color: rgba($text, 0.08);
+}
+
+.appmenu-sidebar-button,
+.appmenu-application-button,
+.appmenu-category-button,
+.appmenu-application-button-selected,
+.appmenu-category-button-selected {
+  padding: 7px 9px;
+  margin: 1px 4px;
+  border-radius: $corner-radius - 3px;
+  transition-duration: 120ms;
+}
+
+.appmenu-sidebar-button:hover,
+.appmenu-category-button:hover {
+  background-color: rgba($text, 0.075);
+}
+
+.appmenu-application-button-selected,
+.appmenu-category-button-selected {
+  color: $text;
+  background-color: rgba($primary, 0.16);
+  border: 1px solid rgba($primary, 0.22);
+}
+
+.appmenu-application-button-description {
+  color: $text-secondary;
+}
+
+.appmenu-system-button {
+  padding: 8px;
+  border: 1px solid rgba($text, 0.10);
+  border-radius: $circular-radius;
+  background-color: $surface;
+
+  &:hover { background-color: $base; }
+}
+
+.appmenu-sidebar .appmenu-system-button-shutdown {
+  color: $error;
+  background-color: rgba($error, 0.14);
+  border-color: rgba($error, 0.24);
+
+  &:hover { background-color: rgba($error, 0.22); }
+}
+
+#appmenu-search-entry {
+  border-radius: $material-radius;
+  border: 1px solid rgba($text, 0.10);
+  background-color: $surface;
+  padding: 8px 12px;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 2px rgba($primary, 0.14);
+  }
+}
+
+// Cinnamon 6.8 native lock screen
+.screen-shield {
+  background-color: $grey-850;
+
+  .screen-shield-background { background-color: $grey-850; }
+
+  .icon-button {
+    padding: 10px;
+    border: 1px solid rgba(white, 0.12);
+    border-radius: $circular-radius;
+    background-color: rgba(white, 0.075);
+    margin-left: $space-size;
+    margin-right: $space-size;
+
+    &:hover { background-color: rgba(white, 0.13); }
+  }
+
+  .prompt-dialog {
+    width: 34em;
+    background-color: rgba($grey-700, 0.94);
+    border: 1px solid rgba(white, 0.10);
+    border-radius: $window-radius;
+    padding: $space-size * 4;
+    spacing: $space-size * 4;
+    box-shadow: 0 20px 56px rgba(black, 0.42);
+
+    .user-widget-label {
+      color: #F3F3F3;
+      font-weight: 500;
+      font-size: 20pt;
+      margin-bottom: 0.5em;
+    }
+
+    .user-icon {
+      border: 2px solid rgba(white, 0.18);
+      border-radius: $circular-radius;
+
+      StIcon { padding: $space-size * 4; }
+    }
+
+    &-password-entry {
+      width: 20em;
+      color: #F3F3F3;
+      background-color: rgba(white, 0.075);
+      border: 1px solid rgba(white, 0.15);
+      border-radius: $material-radius;
+      padding: 9px 12px;
+
+      &:focus { border-color: $blue-light; }
+    }
+
+    &-error-label {
+      color: #F3F3F3;
+      padding: $space-size $space-size * 2;
+      border-radius: $material-radius;
+      border: 1px solid rgba($error, 0.32);
+      background-color: rgba($error, 0.16);
+    }
+  }
+
+  .clock-widget {
+    padding: $space-size * 2;
+    spacing: $space-size;
+
+    .clock-time-label {
+      color: #F5F5F5;
+      font-family: $font-family;
+      font-size: 72pt;
+      text-shadow: 0 2px 16px rgba(black, 0.24);
+    }
+
+    .clock-date-label {
+      color: #F3F3F3;
+      font-family: $font-family;
+      font-size: 22pt;
+      font-weight: 500;
+    }
+
+    .clock-message-label {
+      color: rgba(white, 0.78);
+      font-size: 14pt;
+    }
+
+    .clock-message-author {
+      color: rgba(white, 0.62);
+      font-size: 12pt;
+    }
+  }
+
+  .albumart-widget {
+    padding: $space-size * 2;
+    spacing: $space-size * 2;
+    background-color: rgba($grey-700, 0.82);
+    border: 1px solid rgba(white, 0.10);
+    border-radius: $window-radius;
+  }
+
+  .info-panel {
+    padding: 8px;
+    spacing: 12px;
+
+    .notification-widget-label,
+    .notification-widget-icon,
+    .power-widget-icon {
+      color: rgba(white, 0.90);
+    }
+
+    .power-widget-icon-critical { color: $error; }
+  }
+}
+
+// Calendar and event list
+.calendar-day-base {
+  border-radius: $circular-radius;
+  transition-duration: 120ms;
+
+  &:hover { background-color: rgba($text, 0.075); }
+}
+
+.calendar-today {
+  color: $text;
+  background-color: rgba($primary, 0.16);
+  box-shadow: inset 0 0 0 1px rgba($primary, 0.38);
+
+  &:hover { background-color: rgba($primary, 0.23); }
+}
+
+.calendar-not-today:selected {
+  color: $text;
+  background-color: rgba($primary, 0.20);
+}
+
+.calendar-events-main-box {
+  border-color: rgba($text, 0.10);
+}
+
+.calendar-event-button {
+  margin: 3px 0;
+  border: 1px solid transparent;
+  border-radius: $menuitem-radius;
+  padding: 5px 7px;
+
+  &:hover {
+    background-color: rgba($text, 0.06);
+    border-color: rgba($text, 0.09);
+  }
+}
+
+.calendar-event-countdown {
+  color: $text-secondary;
+
+  &:soon { color: $warning; }
+  &:imminent { color: $error; }
+  &:current { color: $success; }
+}
+
+// Notifications, dialogs, and the window switcher
+#notification {
+  background-color: rgba($base, 0.97);
+  border: 1px solid rgba($text, 0.09);
+  border-radius: $window-radius;
+  box-shadow: 0 16px 36px rgba(black, 0.30);
+}
+
+.modal-dialog,
+.dialog {
+  background-color: $base;
+  border: 1px solid rgba($text, 0.09);
+  border-radius: $window-radius;
+  box-shadow: 0 18px 44px rgba(black, 0.32);
+}
+
+.run-dialog {
+  background-color: $base;
+  border: 1px solid rgba($text, 0.08);
+  border-radius: $window-radius;
+  box-shadow: 0 16px 36px rgba(black, 0.28);
+}
+
+StEntry {
+  border-radius: $material-radius;
+  border: 1px solid rgba($text, 0.10);
+
+  &:focus { border-color: $primary; }
+}
+
+.switcher-list {
+  background-color: $base;
+  border: 1px solid rgba($text, 0.09);
+  border-radius: $popup-radius;
+  box-shadow: 0 14px 34px rgba(black, 0.30);
+  padding: $space-size * 2;
+
+  .item-box {
+    border-radius: $corner-radius - 2px;
+    padding: $space-size * 2;
+
+    &:selected {
+      border-color: rgba($primary, 0.38);
+      background-color: rgba($primary, 0.15);
+    }
+  }
+}
+
+.tile-preview,
+.tile-preview.snap,
+.tile-hud,
+.tile-hud.snap {
+  background-color: rgba($primary, 0.17);
+  border: 1px solid rgba($primary, 0.55);
+}
