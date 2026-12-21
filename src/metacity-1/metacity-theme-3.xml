@@ -19,7 +19,7 @@
 
 <!-- geometries -->
 
-<frame_geometry name="normal" title_scale="medium" rounded_top_left="4" rounded_top_right="4">
+<frame_geometry name="normal" title_scale="medium" rounded_top_left="12" rounded_top_right="12" rounded_bottom_left="12" rounded_bottom_right="12">
   <distance name="left_width" value="2"/>
   <distance name="right_width" value="2"/>
   <distance name="bottom_height" value="2"/>
@@ -73,7 +73,7 @@
   <border name="title_border" left="0" right="0" top="0" bottom="0"/>
 </frame_geometry>
 
-<frame_geometry name="attached" hide_buttons="true" rounded_bottom_left="4" rounded_bottom_right="4" parent="normal">
+<frame_geometry name="attached" hide_buttons="true" rounded_bottom_left="12" rounded_bottom_right="12" parent="normal">
   <distance name="title_vertical_pad" value="4"/>
 </frame_geometry>
 
