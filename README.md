@@ -1,10 +1,12 @@
-# Orchis theme
+# Orchis Fluent
 
-Orchis is a [Material Design](https://material.io) theme for GNOME/GTK based desktop environments.
+Orchis Fluent is a Cinnamon-first desktop theme derived from Orchis, with a dark graphite palette and a visual language inspired by Microsoft Fluent Design / WinUI 3. The project keeps the upstream SCSS build pipeline and the GTK theme sources while developing a more cohesive, softer interface for Cinnamon and GTK applications.
 
-Based on nana-4 -- [materia-theme](https://github.com/nana-4/materia-theme)
+Based on nana-4 -- [materia-theme](https://github.com/nana-4/materia-theme).
 
-![screenshot](images/screenshot.png?raw=true)
+Derived from [Orchis by vinceliuice](https://github.com/vinceliuice/Orchis-theme). This derivative preserves the upstream attribution and GPL license; see [COPYING](COPYING).
+
+> Preview screenshots will be added after the first tested Fluent build.
 
 ## Requirements
 
@@ -22,6 +24,16 @@ Based on nana-4 -- [materia-theme](https://github.com/nana-4/materia-theme)
 If you like this project, consider supporting it with a coffee:
 
 <span class="paypal"><a href="https://www.paypal.me/vinceliuice" title="Donate to this project using Paypal"><img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal donate button" /></a></span>
+
+## Design direction
+
+- Dark graphite surfaces: `#202020`, `#252525`, `#2C2C2C`, and `#343434`.
+- Fluent blue accent: `#60CDFF` for dark surfaces and `#0078D4` for light surfaces.
+- Soft, consistent corner geometry and subtle borders; no pure-black application canvas.
+- Inter-first typography with Linux-friendly fallbacks.
+- SCSS remains the source of truth; generated CSS is build output.
+
+The palette is centralized in `src/_sass/_color-palette-fluent.scss` so Cinnamon and GTK can share the same color language.
 
 ## Installation
 

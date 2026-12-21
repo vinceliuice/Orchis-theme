@@ -1,0 +1,67 @@
+// Orchis Fluent palette
+// A calm graphite scale paired with the Fluent blue accent.
+// Variable names intentionally match the upstream Orchis palette API.
+
+// Red
+$red-light: #F28B82;
+$red-dark: #C42B1C;
+
+// Pink
+$pink-light: #F4A7C0;
+$pink-dark: #C239B3;
+
+// Purple
+$purple-light: #C3A6FF;
+$purple-dark: #8764B8;
+
+// Blue — Fluent accent
+$blue-light: #60CDFF;
+$blue-dark: #0078D4;
+
+// Teal
+$teal-light: #4CC2B0;
+$teal-dark: #008272;
+
+// Green
+$green-light: #6CCB5F;
+$green-dark: #107C10;
+$sea-light: #81C995;
+$sea-dark: #0F7B42;
+
+// Yellow
+$yellow-light: #FCE100;
+$yellow-dark: #F9C80E;
+
+// Orange
+$orange-light: #FF9F4A;
+$orange-dark: #CA5010;
+
+// Neutral surfaces and text
+$grey-050: #F9F9F9;
+$grey-100: #F4F4F4;
+$grey-150: #ECECEC;
+$grey-200: #E1E1E1;
+$grey-250: #D4D4D4;
+$grey-300: #C8C8C8;
+$grey-350: #B8B8B8;
+$grey-400: #A8A8A8;
+$grey-450: #929292;
+$grey-500: #7A7A7A;
+$grey-550: #626262;
+$grey-600: #525252;
+$grey-650: #343434;
+$grey-700: #2C2C2C;
+$grey-750: #252525;
+$grey-800: #202020;
+$grey-850: #191919;
+$grey-900: #141414;
+$grey-950: #0F0F0F;
+
+// White and black
+$white: #FFFFFF;
+$black: #000000;
+
+// Optional mac-style window controls, kept restrained
+$button-close: #C42B1C;
+$button-max: #107C10;
+$button-min: #F9C80E;
