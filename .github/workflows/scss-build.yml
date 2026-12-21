@@ -1,0 +1,21 @@
+name: SCSS build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Sass compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sassc
+
+      - name: Compile GTK, GNOME Shell, and Cinnamon variants
+        run: bash ./parse-sass.sh
