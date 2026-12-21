@@ -50,8 +50,8 @@ $circular-radius: 9999px;
 $panel-corner-radius: 0; // For gnome-shell
 
 // font families
-$font-family: "M+ 1c", Roboto, Cantarell, Sans-Serif;
-$large-font-family: Roboto, "M+ 1c", Cantarell, Sans-Serif;
+$font-family: "Inter", "Segoe UI", "Noto Sans", Cantarell, Roboto, Sans-Serif;
+$large-font-family: "Inter", "Segoe UI", "Noto Sans", Cantarell, Roboto, Sans-Serif;
 
 // font sizes
 $root-font-size: if($compact == 'false', 14px, 13px);
